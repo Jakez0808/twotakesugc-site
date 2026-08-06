@@ -680,33 +680,74 @@ img { max-width: 100%; display: block; }
 }
 
 .real-video {
-  border-radius: var(--radius);
-  overflow: hidden;
-  border-top: 4px solid var(--twin-a);
-  box-shadow: var(--shadow-sm);
-  background: var(--cream-soft);
+  position: relative;
+  border-radius: 44px;
+  padding: 7px;
+  background: linear-gradient(155deg, #5c5c5e 0%, #232325 40%, #000 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 26px 44px -20px var(--twin-a),
+    0 8px 20px rgba(20, 17, 12, 0.22);
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   transition: opacity 0.5s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .real-video.twin-b {
-  border-top-color: var(--twin-b);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 26px 44px -20px var(--twin-b),
+    0 8px 20px rgba(20, 17, 12, 0.22);
+}
+
+.real-video:hover {
+  transform: translateY(-5px) scale(1.01);
+}
+
+.real-video::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 20px;
+  border-radius: 999px;
+  background: #000;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
+  z-index: 3;
+}
+
+.real-video::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  right: 7px;
+  bottom: 7px;
+  border-radius: 38px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 12%, transparent 24%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .real-video video {
   display: block;
   width: 100%;
   aspect-ratio: 9 / 16;
-  max-height: 400px;
+  max-height: 420px;
   background: #000;
   object-fit: cover;
+  border-radius: 38px;
+  position: relative;
 }
 
 .real-video-label {
   display: block;
   text-align: center;
-  padding: 0.6rem;
+  padding: 0.7rem 0.6rem 0;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -732,6 +773,11 @@ img { max-width: 100%; display: block; }
   .real-work-grid {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+.real-work-grid--pair {
+  grid-template-columns: repeat(2, minmax(0, 280px));
+  max-width: 600px;
 }
 
 .play-icon {

@@ -362,7 +362,7 @@ img, video { max-width: 100%; display: block; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.9rem;
 }
 
@@ -390,6 +390,7 @@ img, video { max-width: 100%; display: block; }
 
 .brand-entry:nth-child(2):hover .brand-item { box-shadow: 4px 4px 0 var(--twin-b); }
 .brand-entry:nth-child(3):hover .brand-item { box-shadow: 4px 4px 0 var(--ink); }
+.brand-entry:nth-child(4):hover .brand-item { box-shadow: 4px 4px 0 var(--twin-b); }
 
 .brand-item img {
   width: 100%;
